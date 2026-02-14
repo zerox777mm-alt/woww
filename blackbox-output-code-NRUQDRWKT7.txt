@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Store - Buy Your Favorite Games</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f4f4f4; }
+        header { background-color: #333; color: white; padding: 1rem; text-align: center; }
+        nav a { color: white; margin: 0 1rem; text-decoration: none; }
+        .games { display: flex; flex-wrap: wrap; justify-content: center; }
+        .game { background: white; margin: 1rem; padding: 1rem; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); text-align: center; width: 200px; }
+        .game img { width: 100%; height: auto; }
+        button { background-color: #28a745; color: white; border: none; padding: 0.5rem; cursor: pointer; border-radius: 4px; }
+        button:hover { background-color: #218838; }
+        #cart, #checkout-form { max-width: 600px; margin: 2rem auto; padding: 1rem; background: white; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        footer { text-align: center; padding: 1rem; background-color: #333; color: white; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Game Store</h1>
+        <nav>
+            <a href="#catalog">Catalog</a>
+            <a href="#cart">Cart (<span id="cart-count">0</span>)</a>
+        </nav>
+    </header>
+    <main>
+        <section id="catalog">
+            <h2>Game Catalog</h2>
+            <div class="games">
+                <div class="game" data-id="1">
+                    <img src="https://via.placeholder.com/200x150?text=Adventure+Quest" alt="Adventure Quest">
+                    <h3>Adventure Quest</h3>
+                    <p>$29.99</p>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+                <div class="game" data-id="2">
+                    <img src="https://via.placeholder.com/200x150?text=Racing+Thunder" alt="Racing Thunder">
+                    <h3>Racing Thunder</h3>
+                    <p>$39.99</p>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+                <div class="game" data-id="3">
+                    <img src="https://via.placeholder.com/200x150?text=Space+Invaders" alt="Space Invaders">
+                    <h3>Space Invaders</h3>
+                    <p>$19.99</p>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+                <div class="game" data-id="4">
+                    <img src="https://via.placeholder.com/200x150?text=Puzzle+Master" alt="Puzzle Master">
+                    <h3>Puzzle Master</h3>
+                    <p>$24.99</p>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+        </section>
+        <section id="cart" style="display: none;">
+            <h2>Your Cart</h2>
+            <ul id="cart-items"></ul>
+            <p>Total: $<span id="total">0.00</span></p>
+            <button id="checkout">Checkout</button>
+        </section>
+        <section id="checkout-form" style="display: none;">
+            <h2>Checkout</h2>
+            <form id="payment-form">
+                <label for="name">Name:</label>
+                <input type="text" id="name" required>
+                <label for="email">Email:</label>
+                <input type="email" id="email" required>
+                <label for="card">Card Number:</label>
+                <input type="text" id="card" required>
+                <button type="submit">Pay Now</button>
+            </form>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2023 Game Store. All rights reserved.</p>
+    </footer>
+    <script>
+        let cart = [];
+        let total = 0;
+        document.querySelectorAll('.add-to-cart').forEach(button => {
+            button.addEventListener('click', (e) => {
+                const game = e.target.closest('.game');
+                const id = game.dataset.id;
+                const name = game.querySelector('h3').textContent;
+                const price = parseFloat(game.querySelector('p').textContent.replace('$', ''));
+                cart.push({ id, name, price });
+                total += price;
+                updateCart();
+            });
+        });
+        function updateCart() {
+            document.getElementById('cart-count').textContent = cart.length;
+            const cartItems = document.getElementById('cart-items');
+            cartItems.innerHTML = '';
+            cart.forEach(item => {
+                const li = document.createElement('li');
+                li.textContent = `${item.name} - $${item.price}`;
+                cartItems.appendChild(li);
+            });
+            document.getElementById('total').textContent = total.toFixed(2);
+        }
+        document.getElementById('checkout').addEventListener('click', () => {
+            document.getElementById('cart').style.display = 'none';
+            document.getElementById('checkout-form').style.display = 'block';
+        });
+        document.getElementById('payment-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Payment processed! (This is a simulation.)');
+            cart = [];
+            total = 0;
+            updateCart();
+            document.getElementById('checkout-form').style.display = 'none';
+            document.getElementById('cart').style.display = 'none';
+        });
+    </script>
+</body>
+</html>
